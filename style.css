@@ -140,6 +140,18 @@ main { max-width: 900px; margin: 0 auto; padding: 60px 40px 120px; }
   flex-shrink: 0;
   box-shadow: 0 8px 24px rgba(0,0,0,0.35);
 }
+.profile-media { flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; }
+.profile-snaps { display: flex; gap: 12px; width: 280px; }
+.profile-snaps figure { flex: 1; margin: 0; min-width: 0; }
+.profile-snaps img {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: 10px; border: 2px solid var(--accent);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  display: block;
+}
+.profile-snaps figcaption {
+  margin-top: 6px; font-size: 0.75rem; opacity: 0.65; text-align: center;
+}
 .profile-text { flex: 1; min-width: 280px; }
 .name-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 6px;}
 .name-row h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; }
@@ -280,4 +292,6 @@ main { max-width: 900px; margin: 0 auto; padding: 60px 40px 120px; }
   main { padding: 30px 20px 80px; }
   .profile-row { flex-direction: column; align-items: center; text-align: center; }
   .profile-photo { width: 220px; height: 220px; }
+  .profile-media { align-items: center; }
+  .profile-snaps { width: 220px; }
 }
