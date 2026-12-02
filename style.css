@@ -142,7 +142,7 @@ main { max-width: 900px; margin: 0 auto; padding: 60px 40px 120px; }
 }
 .profile-snaps {
   display: flex; flex-direction: column; align-items: center;
-  gap: 36px; max-width: 560px; margin: 40px auto 0;
+  gap: 36px; max-width: 560px; margin: 80px auto 0;
 }
 .profile-snaps figure { margin: 0; width: 100%; }
 .profile-snaps img {
