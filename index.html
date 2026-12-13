@@ -297,10 +297,16 @@
 </section>
 
 <section id="software" class="page">
-  <h1 class="title">PhytoOmics Studio <span class="status">In development &middot; v0.1 in preparation</span></h1>
+  <h1 class="title">PhytoOmics Studio <span class="status">v0.1 &middot; RNA-seq and structure modules working</span></h1>
   <p class="subtitle">Integrated multi-omics analysis for plant chromatin and stress biology, without writing code.</p>
 
   <p>PhytoOmics Studio is an R/Shiny application I am developing for plant biologists who want to analyse their own sequencing and proteomics data while keeping every step reproducible. It runs on your own computer, so the data are never uploaded. Each analysis is also an exported R function, and the app writes a methods paragraph and a software-version table that match exactly what was run.</p>
+
+  <h2 class="section-h2">Demo</h2>
+  <video class="demo-video" controls preload="none" poster="images/phytoomics/demo-poster.jpg" onplay="if (window.gtag) gtag('event', 'demo_video_play')">
+    <source src="images/phytoomics/demo.mp4" type="video/mp4">
+  </video>
+  <p class="form-note">About two minutes, using the app's simulated demo data and the public barnase&ndash;barstar complex (PDB 1BRS).</p>
 
   <h2 class="section-h2">Modules</h2>
   <div class="module-grid">
@@ -346,9 +352,12 @@
     <figure><a href="images/phytoomics/structure-energy.jpg" target="_blank"><img src="images/phytoomics/structure-energy.jpg" alt="Structure module: binding-energy estimate and its temperature dependence" loading="lazy"></a><figcaption>Structure: binding-energy estimate and temperature dependence</figcaption></figure>
   </div>
 
-  <h2 class="section-h2">Install</h2>
+  <h2 class="section-h2">Availability</h2>
   <p>A Windows installer bundles R and every package the app needs, so the computer does not need R, and installation does not require administrator rights. The app opens in its own window and stops when the window is closed.</p>
-  <p class="note">The installer and source code will be released on GitHub with v0.1. If you would like to try it earlier, please <a href="#contact">contact me</a>.</p>
+  <p>How the app works, step by step, is described in the <a href="https://github.com/MinJaeBae-727/PhytoOmicsStudio-overview" target="_blank" rel="noopener">workflow overview on GitHub</a>. The source code will be released with the accompanying paper. Until then, the installer and the code are available to collaborators and reviewers on request: please <a href="#contact">contact me</a>.</p>
+
+  <h2 class="section-h2">Other code</h2>
+  <p><a href="https://github.com/MinJaeBae-727/RNA-CrossCheck" target="_blank" rel="noopener">RNA-CrossCheck</a>: the same RNA-seq differential expression analysis in R (DESeq2) and Python (PyDESeq2), checked against each other gene by gene.</p>
 </section>
 
 <section id="contact" class="page">
@@ -385,7 +394,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>&copy; 2026 Min Jae Bae &middot; Last updated December 7, 2026</p>
+  <p>&copy; 2026 Min Jae Bae &middot; Last updated December 14, 2026</p>
 </footer>
 
 <script src="script.js"></script>
