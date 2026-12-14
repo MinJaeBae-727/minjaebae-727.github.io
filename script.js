@@ -44,6 +44,22 @@ document.querySelectorAll('.gallery-btn').forEach(btn => {
 // Contact form: sent through FormSubmit without leaving the page
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
+const subjectField = contactForm.querySelector('input[name="_subject"]');
+const requestField = contactForm.querySelector('input[name="request"]');
+const defaultSubject = subjectField.value;
+
+// "Request the installer" opens the contact form already set up as an installer request
+document.querySelectorAll('[data-request="installer"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    subjectField.value = 'Installer request: PhytoOmics Studio';
+    requestField.value = 'installer';
+    const msg = contactForm.querySelector('textarea[name="message"]');
+    if (!msg.value.trim()) msg.value = 'I would like to try PhytoOmics Studio (Windows installer).\n\nWhat I would like to use it for: ';
+    if (window.gtag) gtag('event', 'installer_request_click');
+    setTimeout(() => contactForm.querySelector('input[name="name"]').focus({ preventScroll: true }), 400);
+  });
+});
+
 contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const sendBtn = contactForm.querySelector('.send-btn');
@@ -58,9 +74,14 @@ contactForm.addEventListener('submit', async (e) => {
     });
     const data = await res.json();
     if (res.ok && String(data.success) === 'true') {
+      const wasInstaller = requestField.value === 'installer';
       formStatus.classList.add('ok');
-      formStatus.textContent = 'Thank you! Your message has been sent.';
+      formStatus.textContent = wasInstaller ? 'Thank you! I will email you a download link.' : 'Thank you! Your message has been sent.';
+      if (wasInstaller && window.gtag) gtag('event', 'installer_request_sent');
       contactForm.reset();
+      // Hidden inputs keep script-set values through reset(), so put them back by hand
+      subjectField.value = defaultSubject;
+      requestField.value = '';
     } else {
       throw new Error(data.message || 'Send failed');
     }

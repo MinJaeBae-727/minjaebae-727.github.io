@@ -223,6 +223,7 @@ main { max-width: 900px; margin: 0 auto; padding: 60px 40px 120px; }
   border-radius: 10px; border: 1px solid var(--border); background: var(--card-bg); margin-bottom: 8px;
 }
 #software p a { color: var(--accent-text); }
+#software .btn { margin: 2px 0 10px; }
 .gallery-nav { display: flex; justify-content: flex-end; gap: 8px; margin: 0 0 10px; }
 .gallery-btn {
   width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
