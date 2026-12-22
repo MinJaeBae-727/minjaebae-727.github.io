@@ -1,5 +1,8 @@
 const navBtns = document.querySelectorAll('.nav-btn');
 const pages = document.querySelectorAll('.page');
+const homeTitle = document.title;
+const sectionNames = { journey: 'Journey', research: 'Research', skills: 'Skills', publications: 'Publications', software: 'Software', contact: 'Contact' };
+let lastSection = null;
 
 // Each section has its own address (#publications etc.), so it can be linked and the back button works
 function showPage() {
@@ -11,7 +14,26 @@ function showPage() {
     b.classList.toggle('active', on);
     if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
+  if (target !== lastSection) {
+    lastSection = target;
+    document.title = target === 'home' ? homeTitle : sectionNames[target] + ' \u2014 Min Jae Bae';
+    track('view_' + target);
+  }
 }
+// Visit statistics (Google Analytics): one named event for each section opened and each link followed
+function track(name, params) {
+  if (window.gtag) gtag('event', name, params || {});
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  if (href.endsWith('cv.pdf')) track('open_cv');
+  else if (href.includes('doi.org/')) track('click_paper', { paper: href.split('doi.org/')[1] });
+  else if (href.includes('github.com/')) track('click_github', { repo: href.split('github.com/')[1] });
+  else if (/scholar\.google|orcid\.org|linkedin\.com|researchgate\.net/.test(href)) track('click_profile_link', { site: new URL(href).hostname });
+  else if (href.startsWith('mailto:')) track('click_email');
+});
 window.addEventListener('hashchange', () => {
   showPage();
   window.scrollTo({top: 0, behavior: 'smooth'});

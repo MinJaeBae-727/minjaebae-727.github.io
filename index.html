@@ -101,6 +101,13 @@
     </div>
   </div>
 
+  <div class="glance" aria-label="At a glance">
+    <a class="glance-item" href="#publications"><span class="glance-num">9</span><span class="glance-label">peer-reviewed papers, two as first or co-first author</span></a>
+    <a class="glance-item" href="#research"><span class="glance-num">3</span><span class="glance-label">data layers combined: chromatin accessibility, transcript and protein</span></a>
+    <a class="glance-item" href="#publications"><span class="glance-num">6</span><span class="glance-label">patent applications in plant and yeast engineering</span></a>
+    <a class="glance-item" href="#software"><span class="glance-num">v0.1</span><span class="glance-label">PhytoOmics Studio, my analysis app for plant omics data</span></a>
+  </div>
+
   <div class="profile-snaps">
     <figure>
       <img src="images/personal-1.jpg" alt="Min Jae Bae at the HOPE Meeting in Kyoto, Japan, 2024" loading="lazy">
@@ -157,22 +164,99 @@
   <div class="research-card">
     <h3>1. Linker Histone H1.3 and Chromatin Decondensation Under Cold Stress</h3>
     <p>Using <em>h1</em> and <em>hos15</em> mutants, GFP-tagged H1 variants, confocal imaging, NicE-seq chromatin accessibility profiling, RNA-seq, and LC-MS proteomics, I study how the stress-inducible linker histone H1.3 shapes chromatin and the cold response. I found that cold lowers H1 protein in a HOS15- and proteasome-dependent manner and that H1.3 is the variant that is lost. <em>h1.3</em> mutants are more freezing tolerant, have fewer and less condensed chromocenters, resembling cold-treated wild-type nuclei, and show increased accessibility mainly in pericentromeric heterochromatin. Loss of H1.3 leaves the core CBF&ndash;COR cold program intact but pre-activates defense- and lignin-related genes and allows cold induction of heat-shock and antioxidant genes.</p>
+    <figure class="model">
+      <div class="flow">
+        <div class="flow-step">
+          <svg class="nucleus" viewBox="0 0 64 64" aria-hidden="true"><circle class="nuc-body" cx="32" cy="32" r="28"/><circle class="nuc-dot" cx="22" cy="22" r="4.5"/><circle class="nuc-dot" cx="42" cy="20" r="4"/><circle class="nuc-dot" cx="46" cy="36" r="4.5"/><circle class="nuc-dot" cx="32" cy="46" r="4"/><circle class="nuc-dot" cx="18" cy="38" r="4"/><circle class="nuc-dot" cx="32" cy="31" r="3.5"/></svg>
+          <strong>Before cold</strong>
+          <span>H1.3 is present and chromocenters are condensed.</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow-step">
+          <strong>Cold</strong>
+          <span>H1.3 is lost in a HOS15- and proteasome-dependent manner.</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow-step">
+          <svg class="nucleus" viewBox="0 0 64 64" aria-hidden="true"><circle class="nuc-body" cx="32" cy="32" r="28"/><circle class="nuc-dot nuc-loose" cx="22" cy="24" r="7"/><circle class="nuc-dot nuc-loose" cx="43" cy="24" r="6.5"/><circle class="nuc-dot nuc-loose" cx="40" cy="43" r="7"/><circle class="nuc-dot nuc-loose" cx="22" cy="42" r="6"/></svg>
+          <strong>Chromatin loosens</strong>
+          <span>Fewer, less condensed chromocenters, and more accessible pericentromeric heterochromatin.</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow-step flow-end">
+          <strong>Outcome</strong>
+          <span>Defense, heat-shock and antioxidant genes respond more readily, and freezing tolerance is higher.</span>
+        </div>
+      </div>
+      <figcaption>Working model from my thesis data on <em>h1</em> and <em>hos15</em> mutants (manuscript in preparation). Accessibility and gene responses were measured in <em>h1.3</em> mutants; whether looser chromatin causes the gene responses has not been tested.</figcaption>
+    </figure>
+    <p class="related">Related paper: <a href="https://doi.org/10.1080/15592324.2026.2677313" target="_blank" rel="noopener">Bae et al. 2026, <em>Plant Signaling &amp; Behavior</em></a> (review of histone H1 in plant stress responses).</p>
   </div>
 
   <div class="research-card">
     <h3>2. HOS15 as a Substrate-Recruiting Subunit of a Ubiquitin E3 Ligase</h3>
     <p>I study HOS15 as a component of a ubiquitin E3 ligase complex that integrates cold stress signaling with chromatin modification and alternative splicing. HOS15 cooperates with HDACs and other chromatin factors to fine-tune gene expression, flowering time, and stress acclimation, establishing HOS15-centered complexes as key regulatory hubs in plant cold stress responses. Beginning with my M.S. research in 2019 and continuing through my Ph.D., I showed that HOS15 forms homodimers through its N-terminal LisH motif and that this dimerization is required for cold-induced ubiquitination and degradation of HD2C and for freezing tolerance. I built this project from the ground up, from cloning every construct to generating the complementation lines in plants.</p>
+    <figure class="model">
+      <div class="flow">
+        <div class="flow-step">
+          <strong>Dimer</strong>
+          <span>HOS15 forms a homodimer through its N-terminal LisH motif.</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow-step">
+          <strong>Cold</strong>
+          <span>The HOS15 E3 ligase complex ubiquitinates the histone deacetylase HD2C.</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow-step">
+          <strong>HD2C degraded</strong>
+          <span>Histone acetylation rises at cold-responsive (<em>COR</em>) genes.</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow-step flow-end">
+          <strong>Outcome</strong>
+          <span>Freezing tolerance. Without the dimer, HD2C is not degraded and tolerance is not restored.</span>
+        </div>
+      </div>
+      <figcaption>The dimerization step is from my thesis work (manuscript in preparation); HD2C degradation and <em>COR</em> gene acetylation were shown by Park et al. 2018 (<em>PNAS</em>) and Lim et al. 2020.</figcaption>
+    </figure>
+    <p class="related">Related papers: <a href="https://doi.org/10.1104/pp.20.00439" target="_blank" rel="noopener">Lim et al. 2020, <em>Plant Physiology</em></a> (cold tolerance) &middot; <a href="https://doi.org/10.1007/s12374-025-09465-9" target="_blank" rel="noopener">Albakri et al. 2025, <em>J Plant Biol</em></a> (alternative splicing) &middot; <a href="https://doi.org/10.1007/s12374-025-09466-8" target="_blank" rel="noopener">Park et al. 2025, <em>J Plant Biol</em></a> (thermotolerance) &middot; <a href="https://doi.org/10.3389/fpls.2022.1105988" target="_blank" rel="noopener">Lim et al. 2023, <em>Front Plant Sci</em></a> (flowering time)</p>
   </div>
 
   <div class="research-card">
     <h3>3. Applied Biotechnology &amp; Bioenergy</h3>
     <p>Beyond fundamental chromatin biology, I have contributed to patent applications on vector and strain engineering for improved cellulose, oil, and sucrose accumulation, and enhanced ethanol fermentation &mdash; translating mechanistic plant biology into applied biotechnology.</p>
+    <p class="related">See the <a href="#publications">patent list</a>.</p>
   </div>
 
   <h2 class="section-h2">Ongoing Independent Research</h2>
   <div class="research-card">
     <h3>Terrestrial Stress Programs in the Arabidopsis Spaceflight Transcriptome <span class="status">Manuscript in preparation</span></h3>
     <p>Alongside my thesis, I am re-analysing public spaceflight RNA-seq data from NASA&rsquo;s Open Science Data Repository (OSDR). The question is which gene programs that plants use against stresses on Earth (heat, cold, ABA, salt and hypoxia) change in spaceflight, how reproducibly they do so, and whether they follow microgravity, other flight factors or radiation. The core dataset is the APEX-04 experiment on the International Space Station (OSD-427), which grew wild-type <em>Arabidopsis</em> together with the DNA methylation mutant <em>met1-7</em> and the Elongator mutant <em>elp2-5</em>, so I also ask whether genetic background and DNA methylation change these responses. Each program is compared with an experiment that separates microgravity from other flight factors (OSD-437) and with ground irradiation experiments, following an analysis plan fixed before testing.</p>
+    <figure class="model">
+      <div class="flow">
+        <div class="flow-step">
+          <strong>Programs from Earth</strong>
+          <span>Gene sets for heat, cold, ABA, salt and hypoxia responses.</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow-step">
+          <strong>Tested in orbit</strong>
+          <span>APEX-04 on the ISS (OSD-427): wild type, <em>met1-7</em> and <em>elp2-5</em>.</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow-step">
+          <strong>Compared with</strong>
+          <span>OSD-437, which separates microgravity from other flight factors, and ground irradiation.</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <div class="flow-step flow-end">
+          <strong>Question</strong>
+          <span>Which programs change, how reproducibly, and what drives them?</span>
+        </div>
+      </div>
+      <figcaption>Study design. Results will follow with the manuscript.</figcaption>
+    </figure>
   </div>
 
   <h2 class="section-h2">Research Projects</h2>
@@ -397,7 +481,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>&copy; 2026 Min Jae Bae &middot; Last updated December 14, 2026</p>
+  <p>&copy; 2026 Min Jae Bae &middot; Last updated December 22, 2026</p>
 </footer>
 
 <script src="script.js"></script>
