@@ -45,7 +45,7 @@
 </header>
 
 <h2>Summary</h2>
-<p>Plant molecular biologist studying how chromatin regulators shape cold stress responses in <i>Arabidopsis</i>. My PhD links the CRL4<sup>HOS15</sup> E3 ligase to the turnover of linker histone H1.3 and the histone deacetylase HD2C, using genetics, biochemistry, chromatin accessibility (NicE-seq), RNA-seq and LC-MS proteomics, with all sequencing analysis done in R. Member of the NASA GeneLab Plant Analysis Working Group. PhD defense November 2026; degree conferred February 2027; available for a postdoctoral position from March 2027.</p>
+<p>Plant molecular biologist studying how chromatin regulators shape cold stress responses in <i>Arabidopsis</i>. My PhD links the CRL4<sup>HOS15</sup> E3 ligase to the turnover of linker histone H1.3 and the histone deacetylase HD2C, using genetics, biochemistry, chromatin accessibility (NicE-seq), RNA-seq and LC-MS proteomics, with all sequencing analysis done in R, for which I also build my own Shiny application (PhytoOmics Studio). Member of the NASA GeneLab Plant Analysis Working Group. PhD defense November 2026; degree conferred February 2027; available for a postdoctoral position from March 2027.</p>
 
 <h2>Education</h2>
 <div class="entry">
@@ -122,13 +122,25 @@
   <li>Recombinant <i>Kluyveromyces marxianus</i> strain with engineered xylose metabolic pathway and method for producing ethanol using the same. KR 10-2025-0157597</li>
 </ul>
 
+<h2>Software</h2>
+<div class="entry">
+  <div><span class="what">PhytoOmics Studio</span> &mdash; R/Shiny desktop application for plant multi-omics analysis; sole developer <span class="muted">(github.com/MinJaeBae-727/PhytoOmicsStudio-overview)</span></div>
+  <div class="when">Nov. 2026 &ndash; present</div>
+</div>
+<ul>
+  <li><b>RNA-seq module:</b> FASTQ (Salmon, run from the app), Salmon output or a count table &rarr; DESeq2 &rarr; PCA, sample distances, volcano, MA, heatmap and single-gene plots &rarr; GO enrichment analysis, KEGG pathway enrichment and GSEA, plus RT-qPCR reference-gene stability. Species (<i>Arabidopsis</i>, rice, tomato, maize) is detected from the gene IDs, and annotation follows that species.</li>
+  <li><b>Protein structure module:</b> complexes from the PDB, AlphaFold or HADDOCK &rarr; interface contacts and buried surface, which domain binds, binding-energy estimates (PRODIGY) with their temperature and pH dependence, agreement across models and HADDOCK clusters, domain and motif annotation from UniProt or a local HMMER profile search (pyhmmer), and a 3D view that exports to PyMOL.</li>
+  <li><b>Reproducibility:</b> each analysis is also an exported R function, and the app writes a methods paragraph and a software-version table that match the settings actually run.</li>
+  <li><b>Packaging:</b> Windows installer with bundled R, Python and all dependencies; installs without administrator rights and runs offline. Current version 0.3; source to be released with the accompanying manuscript.</li>
+</ul>
+
 <h2>Skills</h2>
 <ul class="skills">
   <li><b>Plant molecular biology and genetics:</b> Gateway cloning, Gibson assembly, site-directed mutagenesis, vector design (Vector NTI), transgenic and complementation lines, <i>Arabidopsis</i> genetics, freezing tolerance and stress phenotyping</li>
   <li><b>Chromatin and protein biochemistry:</b> NicE-seq, chromatin immunoprecipitation and ChIP-seq sample preparation, nuclear fractionation, immunoblotting, cycloheximide chase and proteasome-inhibitor assays, in vivo ubiquitination assays, yeast two-hybrid, transient expression in <i>N. benthamiana</i>, confocal imaging, fluorescence recovery after photobleaching (FRAP) of nuclear condensates</li>
   <li><b>Protein structure and disorder analysis:</b> AlphaFold model and pLDDT interpretation, consensus intrinsic-disorder prediction (PONDR, IUPred, VSL2B via RIDAO), domain architecture mapping, structure-guided design of point and linker variants</li>
   <li><b>Omics data analysis:</b> RNA-seq (Salmon, DESeq2), gene set enrichment analysis (GSEA), GO and KEGG enrichment, NicE-seq peak and promoter accessibility analysis (HOMER, IGV), LC-MS proteomics data analysis, public data re-analysis (NASA OSDR, GEO)</li>
-  <li><b>Software development:</b> PhytoOmics Studio, an R/Shiny application for plant multi-omics analysis (in development; RNA-seq module with Salmon, DESeq2, GO/KEGG enrichment and GSEA for four plant species; protein structure module for interface, binding-domain and binding-energy analysis of PDB, AlphaFold and HADDOCK models with a 3D view and PyMOL export; Windows installer with bundled R)</li>
+  <li><b>Software development:</b> R package and Shiny application development, Git and GitHub, Windows installer packaging (Inno Setup), reproducible analysis pipelines &mdash; see <i>Software</i> above</li>
   <li><b>Software/tools:</b> R and Bioconductor, GraphPad Prism, Bio-Rad CFX Maestro (RT-qPCR), Zeiss ZEN and Leica LAS X (confocal imaging), ImageJ</li>
 </ul>
 
