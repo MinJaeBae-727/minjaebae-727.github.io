@@ -105,7 +105,7 @@
     <a class="glance-item" href="#publications"><span class="glance-num">9</span><span class="glance-label">peer-reviewed papers, two as first or co-first author</span></a>
     <a class="glance-item" href="#research"><span class="glance-num">3</span><span class="glance-label">data layers combined: chromatin accessibility, transcript and protein</span></a>
     <a class="glance-item" href="#publications"><span class="glance-num">6</span><span class="glance-label">patent applications in plant and yeast engineering</span></a>
-    <a class="glance-item" href="#software"><span class="glance-num">v0.4</span><span class="glance-label">PhytoOmics Studio, my analysis app for plant omics data</span></a>
+    <a class="glance-item" href="#software"><span class="glance-num">v0.5</span><span class="glance-label">PhytoOmics Studio, my analysis app for plant omics data</span></a>
   </div>
 
   <div class="profile-snaps">
@@ -381,7 +381,7 @@
 </section>
 
 <section id="software" class="page">
-  <h1 class="title">PhytoOmics Studio <span class="status">v0.4 &middot; RNA-seq and structure modules working</span></h1>
+  <h1 class="title">PhytoOmics Studio <span class="status">v0.5 &middot; RNA-seq, proteomics and structure modules working</span></h1>
   <p class="subtitle">Integrated multi-omics analysis for plant chromatin and stress biology, without writing code.</p>
 
   <p>PhytoOmics Studio is an R/Shiny application I am developing for plant biologists who want to analyse their own sequencing and proteomics data while keeping every step reproducible. It runs on your own computer, so the data are never uploaded. Each analysis is also an exported R function, and the app writes a methods paragraph and a software-version table that match exactly what was run.</p>
@@ -402,13 +402,13 @@
       <h3>Protein structure <span class="status status-on">Available</span></h3>
       <p>Open a structure of two proteins bound together &mdash; from the PDB, AlphaFold or HADDOCK &mdash; and the app finds which residues of each partner touch, how much surface the contact buries, and which domain does the binding. It estimates how tight the binding is (PRODIGY), how that shifts with temperature and pH, and whether several models, or the clusters of one HADDOCK run, agree on the same interface. The 3D view marks the domains and the contact residues, and exports to PyMOL. Domains come from UniProt or from a Pfam profile search run on your own computer; the sequence is matched to the structure residue by residue, and a chain that cannot be matched is left grey instead of coloured at the wrong positions. The binding numbers are estimates from one structure, not measured affinities. Two separate structures can also be docked in the app rather than elsewhere, with binding-site restraints or without, and the ranked models are read by the same code as a complex from the PDB; on the barnase&ndash;barstar benchmark a correct model is in the ranking, but not always near the top of it, so the models are hypotheses to compare rather than an answer. A single chain can be asked which of its parts move, from an elastic network normal mode analysis: movement is reported relative to the average residue rather than as a distance, and the model stays folded throughout, so it says nothing about unfolding or melting.</p>
     </div>
+    <div class="module-card module-on">
+      <h3>Proteomics (LC-MS) <span class="status status-on">Available</span></h3>
+      <p>Load a Spectrum Mill protein export, or any table with one column per run, and the app treats a zero as what it is: the protein was not identified in that run, not an abundance of zero. In the three real exports it was built against, 57 to 78 per cent of the matrix was missing, and nothing in the module fills any of it in &mdash; not for the test, not for the plots. The filter counts within groups rather than across the whole table, because a protein seen in every run of one group and in none of the other is the clearest observation in the data and a global count would throw it away. Between-run scaling takes its offsets from the proteins present in every run, and says so when there are too few of them. limma fits each protein on the runs that quantified it, and one measured too few times comes back with no estimate rather than an estimate built from numbers nobody measured. The PCA and the distance map use only the proteins present in every run and report how many that is. Proteins present in one group and absent from the other have no fold change at all, so they get their own tab instead of a place on the volcano plot, with the run counts each row rests on. UniProt accessions are matched to gene identifiers through a table that ships with the app, so GO enrichment analysis runs without sending your protein list anywhere, and the background is the genes this experiment tested rather than the whole genome.</p>
+    </div>
     <div class="module-card">
       <h3>NicE-seq / ATAC-seq <span class="status">Planned</span></h3>
       <p>Peak annotation, TSS profiles, differential accessibility and links to nearby genes.</p>
-    </div>
-    <div class="module-card">
-      <h3>Proteomics (LC-MS) <span class="status">Planned</span></h3>
-      <p>Normalisation, missing values, limma, volcano and PCA.</p>
     </div>
     <div class="module-card">
       <h3>Integration <span class="status">Planned</span></h3>
